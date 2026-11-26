@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="description" content="경험을 카드로 정리하고, 회사별 자기소개서 문항에 꺼내 쓰세요." />
+  <title>경험카드 — Experience Canvas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#experiences" data-view="experiences" aria-label="경험카드 홈"><span class="brand-mark">경</span><span>경험카드</span><small>EXPERIENCE CANVAS</small></a>
+      <nav class="main-tabs" aria-label="주 메뉴"><button class="main-tab active" data-view="experiences"><span class="tab-icon">▤</span> 경험 카드</button><button class="main-tab" data-view="writing"><span class="tab-icon">✎</span> 자소서 쓰기</button></nav>
+      <div class="header-actions"><span class="storage-indicator"><i></i> 이 브라우저에 저장 중</span><button class="button primary" id="headerAdd">＋ <span>경험 카드 추가</span></button></div>
+    </header>
+
+    <main>
+      <section class="view active" id="view-experiences">
+        <div class="page-heading"><div><div class="eyebrow">YOUR EXPERIENCE LIBRARY</div><h1>경험 카드 라이브러리</h1><p>경험을 한 번 정리해두고, 필요한 문항에 꺼내 써요.</p></div><button class="button primary" id="addExperience">＋ 경험 카드 추가</button></div>
+        <div class="library-toolbar"><div class="filter-list" id="tagFilters"></div><label class="search-box"><span>⌕</span><input id="experienceSearch" type="search" placeholder="경험 제목 검색" aria-label="경험 제목 검색"/><kbd>⌘ K</kbd></label><label class="sort-select"><span class="sr-only">정렬</span><select id="experienceSort"><option value="updated">최근 수정순</option><option value="title">제목순</option><option value="oldest">오래된순</option></select><span>⌄</span></label></div>
+        <div class="library-meta"><span id="experienceCount">경험 0개</span><span>총 <b id="taggedCount">0</b>개 역량 태그</span></div>
+        <div class="experience-grid" id="experienceGrid"></div>
+        <div class="empty-state" id="experienceEmpty"><div class="empty-illustration"><span>✳</span><i></i></div><h2>아직 경험 카드가 없어요</h2><p>실습·프로젝트·동아리 경험부터 하나씩 정리해보세요.<br/>나중에 자기소개서 문항에 바로 꺼내 쓸 수 있어요.</p><button class="button primary" data-action="add-experience">＋ 첫 경험 카드 만들기</button></div>
+      </section>
+
+      <section class="view writing-view" id="view-writing">
+        <aside class="question-sidebar">
+          <div class="sidebar-heading"><div><span class="eyebrow">APPLICATIONS</span><h2>지원 현황</h2></div><button class="square-button" id="addCompany" aria-label="회사 추가" title="회사 추가">＋</button></div>
+          <div class="company-list" id="companyList"></div>
+          <button class="add-company-row" id="addCompanySecondary">＋ 회사 추가</button>
+          <div class="sidebar-bottom"><span>경험 카드 <b id="sidebarExperienceCount">0</b></span><button data-view="experiences">카드 보러가기 ↗</button></div>
+        </aside>
+        <section class="editor-column" id="editorColumn"></section>
+        <aside class="recommendation-panel" id="recommendationPanel"></aside>
+      </section>
+    </main>
+
+    <footer class="app-footer"><span>경험을 정리하고, 필요한 곳에 알맞게.</span><span class="privacy-note"><i>▣</i> 데이터는 이 브라우저에만 저장돼요</span></footer>
+  </div>
+
+  <dialog class="dialog" id="experienceDialog"><form id="experienceForm" novalidate><div class="dialog-header"><div><span class="eyebrow">EXPERIENCE CARD</span><h2 id="experienceDialogTitle">새 경험 카드</h2></div><button type="button" class="icon-close" data-close="experienceDialog" aria-label="닫기">×</button></div><input type="hidden" id="experienceId"/><label class="field-label" for="experienceTitle">제목 <em>*</em></label><input class="text-input" id="experienceTitle" maxlength="30" placeholder="예) 캡스톤디자인 — 공정 자동화 프로젝트"/><div class="field-meta"><small class="field-error" data-error="experienceTitle"></small><small><b id="titleCount">0</b> / 30</small></div><div class="form-section"><div class="field-label">기간 <em>*</em></div><div class="period-row"><label><span>시작</span><input type="month" id="startPeriod"/></label><span class="period-dash">—</span><label id="endPeriodWrap"><span>종료</span><input type="month" id="endPeriod"/></label><label class="check-label"><input type="checkbox" id="ongoing"/><span>진행 중</span></label></div><small class="field-error" data-error="period"></small></div><label class="field-label" for="situation">상황 <em>*</em><span class="field-hint">어떤 상황이었고, 무엇을 해야 했나요?</span></label><textarea class="text-input counted" id="situation" maxlength="300" rows="3" placeholder="배경과 해결해야 했던 과제를 적어보세요."></textarea><div class="field-meta"><small class="field-error" data-error="situation"></small><small><b id="situationCount">0</b> / 300</small></div><label class="field-label" for="action">행동 <em>*</em><span class="field-hint">내가 직접 한 일은 무엇인가요?</span></label><textarea class="text-input counted" id="action" maxlength="500" rows="4" placeholder="내가 주도적으로 시도한 행동을 구체적으로 적어보세요."></textarea><div class="field-meta"><small class="field-error" data-error="action"></small><small><b id="actionCount">0</b> / 500</small></div><label class="field-label" for="result">결과 <em>*</em><span class="field-hint">숫자로 말할 수 있는 변화가 있나요?</span></label><textarea class="text-input counted" id="result" maxlength="300" rows="3" placeholder="성과와 배운 점을 적어보세요."></textarea><div class="field-meta"><small class="field-error" data-error="result"></small><small><b id="resultCount">0</b> / 300</small></div><div class="form-section"><div class="field-label">역량 태그 <em>*</em><span class="field-hint">이 경험을 가장 잘 나타내는 역량을 골라주세요.</span></div><div class="tag-choices" id="tagChoices"></div><small class="field-error" data-error="tags"></small></div><div class="dialog-actions"><button type="button" class="button secondary" id="cancelExperience">취소</button><button type="submit" class="button primary">저장</button></div></form></dialog>
+
+  <dialog class="dialog compact-dialog" id="companyDialog"><form id="companyForm" novalidate><div class="dialog-header"><div><span class="eyebrow">APPLICATION</span><h2>회사 추가</h2></div><button type="button" class="icon-close" data-close="companyDialog" aria-label="닫기">×</button></div><label class="field-label" for="companyName">회사명 <em>*</em></label><input class="text-input" id="companyName" maxlength="20" placeholder="예) 한국소재기술"/><small class="field-error" id="companyError"></small><div class="dialog-actions"><button type="button" class="button secondary" data-close="companyDialog">취소</button><button class="button primary" type="submit">회사 추가</button></div></form></dialog>
+
+  <dialog class="dialog compact-dialog" id="questionDialog"><form id="questionForm" novalidate><div class="dialog-header"><div><span class="eyebrow">NEW QUESTION</span><h2>자소서 문항 추가</h2></div><button type="button" class="icon-close" data-close="questionDialog" aria-label="닫기">×</button></div><label class="field-label" for="questionText">문항 내용 <em>*</em></label><textarea class="text-input" id="questionText" maxlength="300" rows="4" placeholder="자기소개서 문항을 붙여넣어 주세요."></textarea><div class="field-meta"><small class="field-error" id="questionError"></small><small><b id="questionCount">0</b> / 300</small></div><div class="form-two"><label><span class="field-label">제한 글자수 <em>*</em></span><input class="text-input" type="number" id="questionLimit" min="100" max="5000" value="1000"/></label><fieldset><legend class="field-label">글자수 기준</legend><label class="radio-line"><input type="radio" name="countMode" value="include" checked/> 공백 포함</label><label class="radio-line"><input type="radio" name="countMode" value="exclude"/> 공백 제외</label></fieldset></div><div class="dialog-actions"><button type="button" class="button secondary" data-close="questionDialog">취소</button><button class="button primary" type="submit">문항 추가</button></div></form></dialog>
+
+  <dialog class="dialog duplicate-dialog" id="duplicateDialog"><div class="duplicate-mark">!</div><span class="eyebrow">EXPERIENCE OVERLAP</span><h2>이미 쓴 경험이에요</h2><p id="duplicateMessage"></p><div class="dialog-actions"><button class="button secondary" id="duplicateCancel">취소</button><button class="button warning" id="duplicateConfirm">그래도 연결</button></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
